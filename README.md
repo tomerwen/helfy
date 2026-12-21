@@ -22,6 +22,9 @@ MYSQL_ROOT_PASSWORD
 MYSQL_USER
 MYSQL_PASSWORD
 
+DEBEZIUM_USER
+DEBEZIUM_PASS
+
 
 choices:
 1. filebeat since its from elastic as well.
