@@ -1,1 +1,1 @@
-INSERT INTO things (name) VALUES ('first'), ('second');
+INSERT INTO test (name) VALUES ('first'), ('second');
