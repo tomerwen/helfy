@@ -1,0 +1,16 @@
+{
+    "name": "helfy-connector",
+    "config": {
+        "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+        "tasks.max": "1",
+        "database.hostname": "mysql",
+        "database.port": "3306",
+        "database.user": "${env:DEBEZIUM_USER}",
+        "database.password": "${env:DEBEZIUM_PASS}",
+        "database.server.id": "184054",
+        "topic.prefix": "cdc",
+        "database.include.list": "helfy",
+        "schema.history.internal.kafka.bootstrap.servers": "kafka:19092",
+        "schema.history.internal.kafka.topic": "schema-changes.helfy"
+    }
+}
