@@ -4,10 +4,11 @@ Task:
     * ~~username+pass~~
     * ~~volume for schema~~
     * ~~create user for debezium~~
-    * configure health-check
+    * ~~configure health-check~~
 2. Apache Kafka broker in Docker.
-3. When docker loads -> import DB tables structure + create a default user&password
-4. All DB operation(update, insert, delete) sent to kafka using CDC Debezium
+    * ~~configure environemnt~~
+    * ~~configure healthcheck~~
+3. All DB operation(update, insert, delete) sent to kafka using CDC Debezium
     kafka connect with Debezium MySQL connector configured to capture changes into kafka
     kafka connect must be included and properly configured in docker-compose.yaml
 
