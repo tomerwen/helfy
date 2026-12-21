@@ -90,6 +90,16 @@ services:
   #Step 2
   consumer:
     build: ./consumer
+    depends_on:
+      kafka:
+        condition: service_healthy
+      connect:
+        condition: service_healthy
+    environment:
+      - KAFKA_BROKERS=kafka:19092
+      - KAFKA_TOPIC=cdc.helfy.test
+    ports:
+      - "65530:65530"
   elasticsearch:
     image: elasticsearch:9.6.0
   filebeat:
