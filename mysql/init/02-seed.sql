@@ -1,0 +1,1 @@
+INSERT INTO things (name) VALUES ('first'), ('second');
