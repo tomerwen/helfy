@@ -108,7 +108,12 @@ services:
     image: grafana/grafana:13.3.3
   prometheus:
     image: prom/prometheus:v3.13.7
-
+    ports:
+     - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - consumer
 
 volumes:
   mysql-data:
