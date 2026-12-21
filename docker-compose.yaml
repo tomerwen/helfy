@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+  connect:
+    image: quay.io/debezium/connect:3.8
+    depends_on:
+      - kafka
+      - mysql
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: kafka-broker
+  
+  #Step 2
+  consumer:
+    build: ./consumer
+  elasticsearch:
+    image: elasticsearch:9.6.0
+  filebeat:
+    image: elastic/filebeat:9.6.0
+  grafana:
+    image: grafana/grafana:13.3
+  prometheus:
+    image: prom/prometheus:v3.13.7
