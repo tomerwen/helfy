@@ -1,8 +1,8 @@
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4
   connect:
-    image: quay.io/debezium/connect:3.8
+    image: quay.io/debezium/connect:3.8.0.Final
     depends_on:
       - kafka
       - mysql
@@ -18,6 +18,6 @@ services:
   filebeat:
     image: elastic/filebeat:9.6.0
   grafana:
-    image: grafana/grafana:13.3
+    image: grafana/grafana:13.3.3
   prometheus:
     image: prom/prometheus:v3.13.7
