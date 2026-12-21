@@ -15,6 +15,10 @@ Task:
     * ~~configure connect init to auto connect it to DB~~
 Part2:
 1. Set up consumer in Node.js to consume changes from kafka. process the changes and log them in json. f.e message increase prometheus counter(tablename - operations)
+    * ~~set up the consumer.js~~
+    * ~~set up package.json~~
+    * ~~set up Dockerfile~~
+    * ~~Adjust the docker-compose~~
 2. Dockerized Elasticsearch, log collector, Grafana(configured automatically) with dashboard with raw list of events in CDC from elasticsearch, and a pie chart-updates in the last hour, split by operation type from prometheus.
 
 
