@@ -41,11 +41,21 @@ services:
       - CONNECT_CONFIG_PROVIDERS=env
       - CONNECT_CONFIG_PROVIDERS_ENV_CLASS=org.apache.kafka.common.config.provider.EnvVarConfigProvider
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8083/connectors || exit 1"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:8083/connectors || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 30s
+
+  connect-init:
+    image: curlimages/curl:8.24.0 #just need curl for the script to test connect
+    depends_on:
+      connect:
+        condition: service_healthy
+    volumes:
+      - ./connect/register-connector.sh:/tmp/register-connector.sh:ro
+      - ./connect/mysql-connector.json:/config/mysql-connector.json:ro
+    entrypoint: ["sh", "/tmp/register-connector.sh"]
 
 
   kafka:
