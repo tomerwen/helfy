@@ -11,7 +11,8 @@ Task:
 3. All DB operation(update, insert, delete) sent to kafka using CDC Debezium
     kafka connect with Debezium MySQL connector configured to capture changes into kafka
     kafka connect must be included and properly configured in docker-compose.yaml
-
+    * ~~configure connect~~
+    * ~~configure connect init to auto connect it to DB~~
 Part2:
 1. Set up consumer in Node.js to consume changes from kafka. process the changes and log them in json. f.e message increase prometheus counter(tablename - operations)
 2. Dockerized Elasticsearch, log collector, Grafana(configured automatically) with dashboard with raw list of events in CDC from elasticsearch, and a pie chart-updates in the last hour, split by operation type from prometheus.
