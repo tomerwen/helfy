@@ -3,7 +3,8 @@ Task:
 1. MySQL 8 configured in Docker.
     * ~~username+pass~~
     * ~~volume for schema~~
-    * create user for debezium
+    * ~~create user for debezium~~
+    * configure health-check
 2. Apache Kafka broker in Docker.
 3. When docker loads -> import DB tables structure + create a default user&password
 4. All DB operation(update, insert, delete) sent to kafka using CDC Debezium
@@ -25,3 +26,4 @@ MYSQL_PASSWORD
 choices:
 1. filebeat since its from elastic as well.
 2. debezium-user.sh since .sh can read env variables
+3. chose to not use environemnt files for services for simpler visibility(All in one file)
