@@ -1,15 +1,15 @@
-#Need to create the NodeJS consumer
 FROM node:22-alpine
 
-WORKDIR /usr/src/app
+WORKDIR /app
 
-ENV NODE_ENV=production \
-    KAFKA_BROKERS=kafka:19092 \
-    KAFKA_CLIENT_ID=node-consumer \
-    KAFKA_GROUP_ID=consumer-group-1 \
-    KAFKA_TOPIC=events
+COPY package*.json ./
 
+RUN npm ci --omit=dev
+
+COPY consumer.js .
 
 USER node
+
+EXPOSE 65530
 
 CMD ["node", "consumer.js"]
