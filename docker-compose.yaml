@@ -1,6 +1,17 @@
 services:
   mysql:
     image: mysql:8.4
+    volumes:
+    - ./mysql/init:/docker-entrypoint-initdb.d:ro    #this is the volume for the schema config
+    - mysql-data:/var/lib/mysql                      #named volume so mysql keeps its state
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_USER: ${MYSQL_USER:-appuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-apppass}
+      MYSQL_DATABASE: helfy
+      #credentials for debezium
+      DEBEZIUM_USER: ${DEBEZIUM_USER:-debezium}
+      DEBEZIUM_PASS: ${DEBEZIUM_PASS:-dbzpass}
   connect:
     image: quay.io/debezium/connect:3.8.0.Final
     depends_on:
@@ -21,3 +32,7 @@ services:
     image: grafana/grafana:13.3.3
   prometheus:
     image: prom/prometheus:v3.13.7
+
+
+volumes:
+  mysql-data:
