@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: elasticsearch
+    type: elasticsearch
+    url: http://elasticsearch:9200
+    uid: elasticsearch
+    jsonData:
+      index: "filebeat-*"
+      timeField: "@timestamp"
